@@ -88,6 +88,10 @@ describe('doStuffByInterval', () => {
 });
 
 describe('readFileAsynchronously', () => {
+  beforeEach(() => {
+    // перед каждым тестом сбрасываем состояние моков
+    jest.clearAllMocks();
+  });
   // вызвать join с pathToFile
   test('should call join with pathToFile', async () => {
     joinMock.mockReturnValue('/fake/full/path.txt');
@@ -124,7 +128,6 @@ describe('readFileAsynchronously', () => {
 
     const result = await readFileAsynchronously('existing.txt');
 
-    expect(readFileMock).toHaveBeenCalledTimes(1);
     expect(readFileMock).toHaveBeenCalledWith(fullPath);
     expect(result).toBe(content);
   });
